@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>안영준 | 자기소개</title>
+  <meta name="description" content="안영준의 자기소개">
+  <style>
+    :root {
+      --bg-from: #F8FAFC;
+      --bg-to: #E0F2FE;
+      --accent: #0EAFE9;
+      --text: #1E293B;
+      --muted: #64748B;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body { margin: 0; min-height: 100%; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--text);
+      background: linear-gradient(160deg, var(--bg-from) 0%, var(--bg-to) 100%) fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      width: min(100%, 560px);
+      padding: clamp(1.5rem, 5vw, 2.75rem);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      outline: 1px solid rgba(14, 175, 233, 0.12);
+      outline-offset: -1px;
+      border-radius: 28px;
+      box-shadow: 0 10px 40px rgba(14, 116, 144, 0.10), 0 2px 8px rgba(15, 23, 42, 0.04);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+      transition: width 0.25s ease;
+    }
+
+    body.detail .shell { width: min(100%, 900px); }
+
+    .view[hidden] { display: none; }
+
+    #view-home { text-align: center; }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      overflow: hidden;
+      display: block;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(14, 175, 233, 0.35), 0 0 0 6px rgba(255, 255, 255, 0.7);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.75rem, 5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .bio {
+      margin: 0 auto;
+      max-width: 40ch;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .tags {
+      list-style: none;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .tags li { margin: 0; }
+
+    .chip {
+      display: inline-block;
+      padding: 0.55rem 1rem;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(14, 175, 233, 0.35);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .chip:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .chip:focus-visible,
+    .back:focus-visible,
+    .btn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .hint {
+      margin: 1.25rem 0 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .links {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(30, 41, 59, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      background: #fff;
+      border: 1px solid rgba(30, 41, 59, 0.12);
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0 0 1.5rem;
+      padding: 0.6rem 1rem;
+      font: inherit;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid rgba(30, 41, 59, 0.12);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .back:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    main {
+      display: grid;
+      gap: clamp(1rem, 2.5vw, 1.75rem);
+      padding: clamp(1rem, 3vw, 2rem) 0;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.6rem, 3vw, 2rem);
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 1.5rem 0 0.4rem;
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      line-height: 1.4;
+    }
+
+    h3:first-of-type { margin-top: 0; }
+
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol { margin: 0.5rem 0 0; padding-left: 1.3em; }
+    li { margin: 0.4rem 0; }
+
+    .meta { color: var(--muted); font-size: 0.95em; }
+    .big { font-size: 1.25em; font-weight: 700; }
+    .note { color: var(--muted); }
+
+    @media (max-width: 720px) {
+      body { font-size: 1.05rem; }
+      .shell { padding: 1.25rem 1.1rem; }
+      .avatar { width: 80px; height: 80px; font-size: 1.6rem; }
+      h1 { font-size: 1.9rem; }
+      .chip { padding: 0.5rem 0.9rem; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body class="home">
+  <main class="shell">
+    <section id="view-home" class="view" aria-labelledby="name">
+      <img class="avatar" src="img/profile.png" alt="안영준 프로필 사진" width="96" height="96">
+      <h1 id="name">안영준</h1>
+      <p class="bio">금융회사 IT에서 20년 넘게 시스템과 감사, 교육을 맡았고, 지금은 생성형 AI와 웹앱을 준비하고 있습니다.</p>
+
+      <ul class="tags" aria-label="관심 항목">
+        <li><button class="chip" type="button" data-view="experience">IT 운영</button></li>
+        <li><button class="chip" type="button" data-view="education">DX 교육</button></li>
+        <li><button class="chip" type="button" data-view="ai">생성형 AI</button></li>
+        <li><button class="chip" type="button" data-view="app">커피</button></li>
+      </ul>
+
+      <p class="hint">항목을 누르면 관련 내용이 표시됩니다.</p>
+
+      <nav class="links" aria-label="소셜 링크">
+        <a class="btn" href="https://github.com/skyluxon" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn" href="https://www.instagram.com/joonay3/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="btn" href="https://m.blog.naver.com/joonlux" target="_blank" rel="noopener noreferrer">블로그</a>
+      </nav>
+    </section>
+
+    <section id="view-experience" class="view" hidden aria-labelledby="experience-title">
+      <button class="back" type="button" data-view="home">← 처음으로</button>
+      <h2 id="experience-title">주요 경험</h2>
+
+      <h3>IT 응용 프로그램 개발 및 유지보수</h3>
+      <p class="meta">정보시스템실 · 2000년 4월 ~ 2020년 12월 (20년)</p>
+      <ul>
+        <li>유가증권(주식, 채권, 파생상품, 단기 상품 등) 백오피스 관리 프로그램 개발 및 운영</li>
+        <li>개발 소프트웨어: PowerBuilder, SAP ERP FAM 모듈 운영, ABAP 프로그램 개발·운영</li>
+      </ul>
+
+      <h3>IT 프로젝트 수행</h3>
+      <p class="meta">2000년 2월 ~ 2025년 1월 (25년)</p>
+      <ul>
+        <li>유가증권 시스템 백오피스 개발 프로젝트 프로젝트 리더(2008.12 ~ 2009.9.15)</li>
+        <li>대규모 차세대시스템 개발 프로젝트 관리(PMO)(2017.6 ~ 2017.12)</li>
+      </ul>
+
+      <h3>IT 감사인</h3>
+      <p class="meta">2018 ~ 2019</p>
+      <p>IT 부서 내부의 정보 보안과 자체 내부 통제를 통해 리스크를 해소하고 줄였습니다.</p>
+    </section>
+
+    <section id="view-education" class="view" hidden aria-labelledby="education-title">
+      <button class="back" type="button" data-view="home">← 처음으로</button>
+      <h2 id="education-title">기업 Digital Transformation 교육 프로그램</h2>
+      <p class="meta">인력개발팀(HRD) · 2021 ~ 2024 (4년)</p>
+      <ul>
+        <li>조직원의 DT 역량 향상을 위한 교육 프로그램 기획·운영</li>
+        <li>교육 공간 설립 기획과 공사 모니터링, 교육 기자재 구매</li>
+        <li>DT 관련 기술 정보 습득과 프로그램 개발, 교육 업체 섭외 및 운영</li>
+        <li>현업 조직원 대상 Python, SQL 교육 실시</li>
+      </ul>
+
+      <h3>학력</h3>
+      <p>대학원(석사) 졸업</p>
+    </section>
+
+    <section id="view-ai" class="view" hidden aria-labelledby="ai-title">
+      <button class="back" type="button" data-view="home">← 처음으로</button>
+      <h2 id="ai-title">AI에게 맡기고 싶은 일</h2>
+      <p class="big">원두커피 구매부터 레시피 제안과 컵 노트 기록</p>
+      <p class="note">커피를 사는 일, 취향에 맞는 레시피를 제안하는 일, 마신 컵을 기록하는 일을 AI가 도와주면 좋겠습니다.</p>
+    </section>
+
+    <section id="view-app" class="view" hidden aria-labelledby="app-title">
+      <button class="back" type="button" data-view="home">← 처음으로</button>
+      <h2 id="app-title">만들고 싶은 앱</h2>
+      <p class="big">원두커피 레시피 추천 앱</p>
+      <p class="note">원두와 취향에 맞는 레시피를 찾아주고, 만든 컵을 기록으로 남기는 앱입니다.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var views = ["home", "experience", "education", "ai", "app"];
+      var titles = {
+        home: "안영준 | 자기소개",
+        experience: "안영준 | 주요 경험",
+        education: "안영준 | 교육 프로그램",
+        ai: "안영준 | AI에게 맡기고 싶은 일",
+        app: "안영준 | 만들고 싶은 앱"
+      };
+
+      function showView(name, updateHash) {
+        if (views.indexOf(name) === -1) name = "home";
+
+        views.forEach(function (value) {
+          var el = document.getElementById("view-" + value);
+          if (el) el.hidden = (value !== name);
+        });
+
+        document.body.classList.toggle("detail", name !== "home");
+        document.title = titles[name] || titles.home;
+
+        if (updateHash) {
+          var hash = name === "home" ? "" : "#" + name;
+          if (location.hash !== hash) {
+            history.pushState(null, "", hash || location.pathname + location.search);
+          }
+        }
+
+        var target = document.getElementById("view-" + name);
+        if (target) target.scrollIntoView({ block: "start" });
+      }
+
+      document.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-view]");
+        if (!button) return;
+        showView(button.dataset.view, true);
+      });
+
+      window.addEventListener("hashchange", function () {
+        var name = location.hash.slice(1) || "home";
+        showView(views.indexOf(name) === -1 ? "home" : name, false);
+      });
+
+      var initial = location.hash.slice(1) || "home";
+      showView(views.indexOf(initial) === -1 ? "home" : initial, false);
+    })();
+  </script>
+</body>
+</html>
